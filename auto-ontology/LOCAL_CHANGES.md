@@ -1,0 +1,166 @@
+# 上流からの変更点
+
+このディレクトリは、[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) のコミット [`7070611`](https://github.com/NVIDIA/auto-ontology/commit/70706112b7b5fee7df449798a913c152c63307eb)（Add an Oracle Database connector）を元に、教材「人事データで学ぶ NVIDIA Auto Ontology」のために手を加えたものです。上流の git の履歴は含みません。ライセンスは上流と同じ Apache License 2.0 で（[LICENSE](LICENSE)）、上流の著作権表示と NOTICE はそのまま残しています。
+
+変更の目的と内容は、教材の[付録 A](../course/appendix/a-environment.md) に詳しく書いています。要点は次のとおりです。
+
+- 画面の多言語化（日本語・中国語・英語）。`frontend/common/i18n/` を足し、各画面の表示文字列を翻訳できるようにした。設定に「言語」のページを足した。
+- 生成の言語。`auto_ontology/utils/response_language.py` を足し、セマンティックコンパイルとチャットのプロンプトの末尾に、選んだ言語で書くよう指示を付けた。
+- 用語の説明を必ず書かせるルール（`term_extractor._SYSTEM` のルール 6）と、記号で区切った表示名を物理名に戻さない修正（`term_extractor._normalize_label`）。
+- `/semantic/status` の `running` が、リセット中と開始待ちのパスも含むようにした。
+- 埋め込みの次元を環境変数 `EMBED_VECTOR_SIZE`（既定 1024、`bge-m3` 向け）で決めるようにした（`auto_ontology/vdb/postgres.py`）。
+- `docker-compose.yml`：公開ポートを 3100〜3102 にずらし、バックエンドと取り込みサービスから `host.docker.internal` を引けるようにした。
+- 上の変更に合わせて OpenAPI の仕様（`docs/openapi/`、`mcp/auto_ontology_mcp/auto-ontology-api.json`）を作り直した。
+
+教材で使わない上流の `.cursor/` は、上流の `.gitignore` に従って含めていません。
+
+## 変更したファイル
+
+- `auto_ontology/infra/feature_flags.py`
+- `auto_ontology/ingestion_service/ingest.py`
+- `auto_ontology/ingestion_service/router.py`
+- `auto_ontology/ingestion_service/scheduler.py`
+- `auto_ontology/retrieval/text_to_sql/react/agent.py`
+- `auto_ontology/retrieval/text_to_sql/react/answer_synthesis.py`
+- `auto_ontology/retrieval/text_to_sql/react/loop.py`
+- `auto_ontology/retrieval/text_to_sql/visualization/analyze.py`
+- `auto_ontology/semantic/bridge_tables.py`
+- `auto_ontology/semantic/compile.py`
+- `auto_ontology/semantic/deterministic.py`
+- `auto_ontology/semantic/models.py`
+- `auto_ontology/semantic/sql_attribute_extractor.py`
+- `auto_ontology/semantic/sql_attribute_suggester.py`
+- `auto_ontology/semantic/term_extractor.py`
+- `auto_ontology/semantic/tests/test_term_extractor.py`
+- `auto_ontology/server/chat/helpers.py`
+- `auto_ontology/server/chat/router.py`
+- `auto_ontology/server/chat/tests/test_worker.py`
+- `auto_ontology/server/chat/worker.py`
+- `auto_ontology/vdb/postgres.py`
+- `docker-compose.yml`
+- `docs/openapi/auto-ontology-api.json`
+- `docs/openapi/backend.json`
+- `docs/openapi/ingestion.json`
+- `frontend/README.md`
+- `frontend/api/chat.ts`
+- `frontend/api/settings.ts`
+- `frontend/app/invite/[token]/InviteSetPassword.tsx`
+- `frontend/app/invite/[token]/page.tsx`
+- `frontend/app/layout.tsx`
+- `frontend/app/login/page.tsx`
+- `frontend/app/oauth/consent/page.tsx`
+- `frontend/app/oauth/handoff/page.tsx`
+- `frontend/app/settings/file-management/FileManagementView.tsx`
+- `frontend/app/settings/file-management/FileUploadModal.tsx`
+- `frontend/app/settings/groups/GroupsSection.tsx`
+- `frontend/app/settings/import-export/ImportExportView.tsx`
+- `frontend/app/settings/management/ManagementForm.tsx`
+- `frontend/app/settings/management/SemanticCompilationPanel.tsx`
+- `frontend/app/settings/management/SqlQueryTimeoutCard.tsx`
+- `frontend/app/settings/profile/ProfileView.tsx`
+- `frontend/app/settings/rules/RuleInformationModal.tsx`
+- `frontend/app/settings/rules/page.tsx`
+- `frontend/app/settings/semantic-input/page.tsx`
+- `frontend/app/settings/sso/SsoConfigForm.tsx`
+- `frontend/app/settings/tags/TagDetailView.tsx`
+- `frontend/app/settings/tags/TagsSettingsView.tsx`
+- `frontend/app/settings/themes/ThemesView.tsx`
+- `frontend/app/settings/users/EditUserModal.tsx`
+- `frontend/app/settings/users/InviteUserModal.tsx`
+- `frontend/app/settings/users/UsersManager.tsx`
+- `frontend/app/settings/zones/page.tsx`
+- `frontend/common/Button/Button.tsx`
+- `frontend/common/Button/SelectButton.tsx`
+- `frontend/common/CertificationSelect.tsx`
+- `frontend/common/DataTreeSelect/DataTreeSelect.tsx`
+- `frontend/common/EmptyState/EmptyState.tsx`
+- `frontend/common/FilterMenu.tsx`
+- `frontend/common/GlobalSearch.tsx`
+- `frontend/common/GlobalSearchResults.tsx`
+- `frontend/common/GlobalSearchTabs.tsx`
+- `frontend/common/InfiniteScroll.tsx`
+- `frontend/common/Input/DatePicker.tsx`
+- `frontend/common/Input/TextInput.tsx`
+- `frontend/common/MembersSelect.tsx`
+- `frontend/common/NavRail.tsx`
+- `frontend/common/OwnerLabel.tsx`
+- `frontend/common/OwnersSelect.tsx`
+- `frontend/common/RuleTagPopover.tsx`
+- `frontend/common/SidePanel.tsx`
+- `frontend/common/SinglePageComposer.tsx`
+- `frontend/common/SinglePageView.tsx`
+- `frontend/common/SortMenu.tsx`
+- `frontend/common/Table.tsx`
+- `frontend/common/TagOverflow.tsx`
+- `frontend/common/TagPicker.tsx`
+- `frontend/common/Text.tsx`
+- `frontend/common/Toggle/Toggle.tsx`
+- `frontend/common/UserMenu.tsx`
+- `frontend/common/date.ts`
+- `frontend/common/modal/ColumnAttributesModal.tsx`
+- `frontend/common/modal/ModalCreateNewItem.tsx`
+- `frontend/common/modal/RelationshipsModal.tsx`
+- `frontend/common/modal/SqlAttributesModal.tsx`
+- `frontend/components/ResultChart/ChartDataTable.tsx`
+- `frontend/components/ResultChart/ChartToolbar.tsx`
+- `frontend/components/ResultChart/ResultChart.tsx`
+- `frontend/components/analysisPage/AnalysisView.tsx`
+- `frontend/components/analyticsPage/AnalyticsView.tsx`
+- `frontend/components/apiTokensPage/ApiTokensView.tsx`
+- `frontend/components/chatPage/ChatInput.tsx`
+- `frontend/components/chatPage/ChatSidebar.tsx`
+- `frontend/components/chatPage/MessageBubble.tsx`
+- `frontend/components/chatPage/ThinkingMessage.tsx`
+- `frontend/components/connectionsPage/ConnectionInfoCard.tsx`
+- `frontend/components/connectionsPage/ConnectionsView.tsx`
+- `frontend/components/connectionsPage/EnvConnectionsSection.tsx`
+- `frontend/components/connectionsPage/steps/ConnectionConnectStep.tsx`
+- `frontend/components/connectionsPage/steps/ConnectionSelectDataStep.tsx`
+- `frontend/components/dataPage/CatalogListParts.tsx`
+- `frontend/components/dataPage/DataConnectorCards.tsx`
+- `frontend/components/dataPage/DataTree.tsx`
+- `frontend/components/dataPage/DatabaseSchemas.tsx`
+- `frontend/components/dataPage/SchemaTables.tsx`
+- `frontend/components/discoveryPage/DataFilter.tsx`
+- `frontend/components/discoveryPage/DiscoveryFiltersPanel.tsx`
+- `frontend/components/discoveryPage/DiscoveryView.tsx`
+- `frontend/components/explorationPage/ActiveExpansionCard.tsx`
+- `frontend/components/explorationPage/DatabaseFilter.tsx`
+- `frontend/components/explorationPage/ExplorationData.tsx`
+- `frontend/components/explorationPage/ExplorationLoader.tsx`
+- `frontend/components/explorationPage/ExplorationSemantic.tsx`
+- `frontend/components/explorationPage/ExplorationView.tsx`
+- `frontend/components/explorationPage/HoverNodeCard.tsx`
+- `frontend/components/explorationPage/graph/ViewToggle.tsx`
+- `frontend/components/settings/ColorPicker.tsx`
+- `frontend/components/settings/SettingsNav.tsx`
+- `frontend/components/settings/SettingsRow.tsx`
+- `frontend/components/settings/SettingsSection.tsx`
+- `frontend/components/termsPage/TermCard.tsx`
+- `frontend/components/termsPage/TermsTable.tsx`
+- `frontend/components/termsPage/TermsView.tsx`
+- `frontend/lib/configurations.ts`
+- `frontend/public/exploration-loader-dark.svg`
+- `frontend/public/exploration-loader.svg`
+- `mcp/auto_ontology_mcp/auto-ontology-api.json`
+
+## 追加したファイル
+
+- `auto_ontology/ingestion_service/tests/test_scheduler_pending.py`
+- `auto_ontology/utils/response_language.py`
+- `auto_ontology/utils/tests/test_response_language.py`
+- `frontend/app/api/configurations/semantic-language/openapi.ts`
+- `frontend/app/api/configurations/semantic-language/route.ts`
+- `frontend/app/settings/language/page.tsx`
+- `frontend/common/i18n/domTranslate.ts`
+- `frontend/common/i18n/index.tsx`
+- `frontend/common/i18n/locale.ts`
+- `frontend/common/i18n/messages/en.ts`
+- `frontend/common/i18n/messages/ja.ts`
+- `frontend/common/i18n/messages/ui.en.ts`
+- `frontend/common/i18n/messages/ui.ja.ts`
+- `frontend/common/i18n/messages/ui.zh.ts`
+- `frontend/common/i18n/messages/zh.ts`
+- `frontend/common/i18n/phrase.test.ts`
+- `frontend/common/i18n/phrase.ts`
+- `frontend/components/settings/LanguageView.tsx`

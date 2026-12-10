@@ -1,3 +1,35 @@
+# 教材のビルド・撮影の中間生成物
 .build/
-__pycache__/
 raw/
+__pycache__/
+
+# 同梱した auto-ontology：秘密情報（.env は見本だけを残す）
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.p8
+
+# 同梱した auto-ontology：依存関係とビルドの生成物
+**/.venv/
+**/node_modules/
+**/.pnpm-store/
+**/.next/
+auto-ontology/frontend/generated/
+**/*.tsbuildinfo
+auto-ontology/frontend/next-env.d.ts
+**/dist/
+**/*.egg-info/
+
+# 同梱した auto-ontology：テストとツールのキャッシュ
+**/.pytest_cache/
+**/.ruff_cache/
+**/coverage/
+*.duckdb
+*.duckdb.wal
+
+# 同梱した auto-ontology：翻訳の下書きに使った使い捨てのスクリプト（このマシンのパスを含む）
+auto-ontology/frontend/tools/
+
+# OS・エディタ
+.DS_Store
