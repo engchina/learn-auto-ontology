@@ -50,6 +50,8 @@ th,td {border-color:#c3cdb8}
 .cover .rule {border-top-color:#76b900}
 hr {border:0;border-top:.2mm solid #cfdcc0;margin:4mm 0}
 blockquote p {margin:1.2mm 0}
-.level {font:8.5pt/1.6 "Noto Sans CJK JP",sans-serif;color:#4c5a60;border-left:1mm solid #76b900;background:#f3f6ef;padding:1.5mm 3mm;margin:0 0 3mm}
-body {font-family:"Noto Serif CJK JP","Noto Color Emoji",serif}
-.running,footer,.eyebrow,h1,h2,h3,.toc a,th,td,table,strong,.level {font-family:"Noto Sans CJK JP","Noto Color Emoji",sans-serif}
+body {font-family:"Noto Serif CJK JP",serif}
+.running,footer,.eyebrow,h1,h2,h3,.toc a,th,td,table,strong,.level {font-family:"Noto Sans CJK JP",sans-serif}
+.part {padding-top:70mm!important}
+.part h1 {font-size:26pt;margin:4mm 0 8mm}
+.part p {font:10.5pt/1.9 "Noto Sans CJK JP",sans-serif;color:#3a4650;max-width:120mm}

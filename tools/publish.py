@@ -20,6 +20,12 @@ BOOK = ROOT / "book"
 PARTS = [("Auto Ontology をはじめる", "01-basics"), ("オントロジーを作る", "02-ontology"),
          ("質問して答えを得る", "03-answer"), ("育てて、つなぐ", "04-operate")]
 TITLE = "人事データで学ぶ NVIDIA Auto Ontology"
+PART_NOTES = [
+    "手元で Auto Ontology を起動し、画面の構成と、接続先から取り込んだカタログを確かめます。",
+    "セマンティックコンパイルでオントロジーを作り、できた用語とつながりを読みます。第 8 章と第 9 章では、その裏で動くコードとプロンプトを読みます。",
+    "チャットで質問し、答えがどう作られるかを見ます。第 11 章と第 12 章では、エージェントのプロンプトと答えを検査するコードを読みます。",
+    "人が直して認定し、分析を登録し、API と MCP で外のツールにつなぎます。",
+]
 NAV = re.compile(r"^\[[^\n]*(?:目次|前の章|次の章|付録 A →|第 16 章)[^\n]*$\n?", re.M)
 
 
@@ -37,15 +43,10 @@ def chapter_files():
     return [p for _, d in PARTS for p in sorted((ROOT / "course" / d).glob("ch*.md"))]
 
 
-def clean(text, n):
-    """PDF 用に原稿を整える: 見出し・ナビを外し、画像に図番号を付け、相対リンクを文字にする。"""
+def clean(text):
+    """PDF 用に原稿を整える: 章題とナビを外し、相対リンクを文字にする。図注は原稿に書いてある。"""
     text = text.split("\n", 1)[1]
     text = NAV.sub("", text)
-    text = re.sub(r"^> (\*\*レベル\*\*.*)$", lambda m: '<div class="level">' + render(m[1])[3:-4] + "</div>",
-                  text, count=1, flags=re.M)
-    figure = iter(range(1, 100))
-    text = re.sub(r"^!\[([^\]]+)\]\(([^)]+)\)$",
-                  lambda m: f"![{m[1]}]({m[2]})\n\n*図 {n}-{next(figure)}　{m[1]}*", text, flags=re.M)
     text = text.replace("../../images/", (ROOT / "images").as_uri() + "/")
     return re.sub(r"\[([^\]]+)\]\((?!file:|https?:)[^)]*\)", r"\1", text)
 
@@ -57,7 +58,7 @@ def manuscript():
               '<div class="imprint">Oracle HR スキーマで学ぶ　全 16 章＋付録<br>'
               '実機の画面とプロンプト・コードで読む</div></section>']
     readme = (ROOT / "README.md").read_text()
-    for name in ["登場人物とストーリー", "本書の使い方"]:
+    for name in ["はじめに", "本書の使い方", "本書の環境を作る"]:
         body = readme.split(f"## {name}")[1].split("\n## ")[0]
         sheets.append(sheet(f"<h1>{name}</h1>" + render(NAV.sub("", body)), "はじめに"))
     chapters = chapter_files()
@@ -74,7 +75,11 @@ def manuscript():
     sheets.append(sheet('<div class="eyebrow">目次</div>' + toc, "目次", style="toc"))
     part_of = [i for i, (_, d) in enumerate(PARTS) for _ in (ROOT / "course" / d).glob("ch*.md")]
     for n, path in enumerate(chapters, 1):
-        sections = re.split(r"\n(?=## )", clean(path.read_text(), n).strip())
+        if n == 1 or part_of[n-1] != part_of[n-2]:
+            k = part_of[n-1]
+            sheets.append(f'<section class="sheet part"><div class="eyebrow">第 {k + 1} 部</div>'
+                          f'<h1>{PARTS[k][0]}</h1><p>{PART_NOTES[k]}</p></section>')
+        sections = re.split(r"\n(?=## )", clean(path.read_text()).strip())
         header = f"第 {n} 章　{titles[n-1]}"
         first = (f'<div class="eyebrow">第 {part_of[n-1] + 1} 部　{PARTS[part_of[n-1]][0]}　／　第 {n} 章</div>'
                  f'<h1>{titles[n-1]}</h1>')
@@ -83,7 +88,7 @@ def manuscript():
             sheets.append(sheet(body, header, str(n), anchor=f"ch{n}" if j == 0 else ""))
     appendix = ROOT / "course/appendix/a-environment.md"
     title = appendix.read_text().splitlines()[0].split("　", 1)[1]
-    for j, section in enumerate(re.split(r"\n(?=## )", clean(appendix.read_text(), "A").strip())):
+    for j, section in enumerate(re.split(r"\n(?=## )", clean(appendix.read_text()).strip())):
         body = (f'<div class="eyebrow">付録 A</div><h1>{title}</h1>' if j == 0 else "") + render(section)
         sheets.append(sheet(body, f"付録 A　{title}", "appendix", anchor="appA" if j == 0 else ""))
     return "".join(sheets)
