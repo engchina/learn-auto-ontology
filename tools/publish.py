@@ -43,12 +43,17 @@ def chapter_files():
     return [p for _, d in PARTS for p in sorted((ROOT / "course" / d).glob("ch*.md"))]
 
 
+def unlink(text):
+    """本の中では開けない相対リンクを文字にする。"""
+    return re.sub(r"\[([^\]]+)\]\((?!file:|https?:)[^)]*\)", r"\1", text)
+
+
 def clean(text):
     """PDF 用に原稿を整える: 章題とナビを外し、相対リンクを文字にする。図注は原稿に書いてある。"""
     text = text.split("\n", 1)[1]
     text = NAV.sub("", text)
     text = text.replace("../../images/", (ROOT / "images").as_uri() + "/")
-    return re.sub(r"\[([^\]]+)\]\((?!file:|https?:)[^)]*\)", r"\1", text)
+    return unlink(text)
 
 
 def manuscript():
@@ -60,7 +65,7 @@ def manuscript():
     readme = (ROOT / "README.md").read_text()
     for name in ["はじめに", "本書の使い方", "本書の環境を作る"]:
         body = readme.split(f"## {name}")[1].split("\n## ")[0]
-        sheets.append(sheet(f"<h1>{name}</h1>" + render(NAV.sub("", body)), "はじめに"))
+        sheets.append(sheet(f"<h1>{name}</h1>" + render(unlink(NAV.sub("", body))), "はじめに"))
     chapters = chapter_files()
     titles = [p.read_text().splitlines()[0].split("　", 1)[1] for p in chapters]
     toc, start = "", 0
