@@ -30,23 +30,7 @@ Oracle はホスト側（別のコンテナ）で動いているので、`docker
 
 ## A.2　スクリーンショットの撮り方
 
-本書を読み進めるのに、この節の手順は要りません。画面がどう撮られたかを記録しておくものです。画像は、本書のリポジトリの `tools/` にあるスクリプトで撮影しました。B5 判の本に載せることを前提にしています。
-
-| 項目 | 値 |
-|---|---|
-| ブラウザ | Playwright + Google Chrome（ヘッドレス、`--lang=ja-JP`） |
-| 画面サイズ | 1280 × 800（CSS ピクセル）、デバイスピクセル比 2 |
-| 切り出し | 要素の位置から計算（固定の座標は使わない）。詳細の画像は幅 900 CSS px 前後 → 出力 1,800 px 前後 |
-| 印刷時の解像度 | 本文幅 148 mm に 1,800 px → 約 300 dpi |
-| 注記 | 赤い枠・番号・ラベル、背景を暗くする（`tools/annotate.py`、Noto Sans CJK JP Bold） |
-| 探索グラフ | WebGL を使うので、`--use-angle=swiftshader` でソフトウェア描画 |
-
-```bash
-# 管理者のメールとパスワードを環境変数で渡して、章ごとに撮影する
-AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools/shoot.py ch04 ch06
-```
-
-撮影の手順は `tools/chapters.py` に章ごとの関数として書かれています。画面が変わったら、撮り直すだけで画像がそろいます。
+画面は、ヘッドレスの Google Chrome（表示言語は日本語、1280 × 800 ピクセル、デバイスピクセル比 2）を Playwright で操作して撮影し、必要な範囲を切り出しました。赤い枠、番号、ラベルと、注目箇所のまわりを暗くする処理は、撮影のあとに描き加えたものです。撮影と描き込みのスクリプトは、本書のリポジトリの `tools/` にあります。本書を読み進めるのに、これらを動かす必要はありません。
 
 ## A.3　上流に加えた変更
 
@@ -66,7 +50,7 @@ AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools
 
 | 変更 | 内容 |
 |---|---|
-| `auto_ontology/utils/response_language.py`（新規） | `language_directive()`：プロンプトの末尾に「出力言語：自然言語の文はすべて日本語で。物理名・SQL・値はそのまま」と付ける（第 9 章に全文） |
+| `auto_ontology/utils/response_language.py`（新規） | `language_directive()`：プロンプトの末尾に「出力言語：自然言語の文はすべて日本語で。物理名・SQL・値はそのまま」と付ける（第 9 章に抜粋） |
 | セマンティックコンパイル | 用語の命名・カラムの説明・SQL 属性・ブリッジ表のプロンプトに出力言語を付ける。言語は設定の `semantic_language` から読む |
 | チャット | エージェント・回答の書き直し・グラフの説明に、画面の言語で出力言語を付ける。処理中の表示（「データを検索して SQL を作成中」）も訳す |
 
@@ -89,9 +73,15 @@ AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools
 
 本書の環境では、最初のコンパイルを英語で動かしたため、日本語に切り替えてリセットしても、カラムの説明だけが英語のまま残りました。次の手順で書き直させています。
 
+書き換えるのは、Auto Ontology が使っている Postgres です。`auto-ontology/` ディレクトリで、付属のコンテナの `psql` を開きます。ユーザー名とデータベース名は、`.env.example` の既定（`postgres` と `auto_ontology`）の場合です。
+
+```bash
+docker compose exec postgres psql -U postgres -d auto_ontology
+```
+
 ```sql
 -- 1. 念のため控えを取る（id と description）
-\copy (select id, description from public.catalog_column) to 'catalog_column_desc_backup.csv' csv header
+\copy (select id, description from public.catalog_column) to '/tmp/catalog_column_desc_backup.csv' csv header
 
 -- 2. 認定していない、英語だけの説明を空に戻す
 update public.catalog_column
@@ -101,7 +91,7 @@ and    description !~ '[ぁ-んァ-ン一-龥]'
 and    not description_certified;
 ```
 
-そのうえで、「設定」の「設定」で「セマンティックレイヤーをリセット」を押します。
+そのうえで、設定の「設定」（Management）を開き、「セマンティックレイヤーをリセット」の「リセット」を押します。リセットすると、人が編集・認定した用語、SQL 属性、カスタム分析も消えます（第 5 章）。控えの CSV はコンテナの中にできるので、残しておくなら `docker compose cp postgres:/tmp/catalog_column_desc_backup.csv .` で取り出します。
 
 > **注意　人が書いた説明と認定した説明は消さない**
 >
