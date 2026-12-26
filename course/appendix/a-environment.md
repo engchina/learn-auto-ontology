@@ -81,7 +81,7 @@ docker compose exec postgres psql -U postgres -d auto_ontology
 
 ```sql
 -- 1. 念のため控えを取る（id と description）
-\copy (select id, description from public.catalog_column) to '/tmp/catalog_column_desc_backup.csv' csv header
+\copy catalog_column(id, description) to '/tmp/desc.csv' csv header
 
 -- 2. 認定していない、英語だけの説明を空に戻す
 update public.catalog_column
@@ -91,7 +91,7 @@ and    description !~ '[ぁ-んァ-ン一-龥]'
 and    not description_certified;
 ```
 
-そのうえで、設定の「設定」（Management）を開き、「セマンティックレイヤーをリセット」の「リセット」を押します。リセットすると、人が編集・認定した用語、SQL 属性、カスタム分析も消えます（第 5 章）。控えの CSV はコンテナの中にできるので、残しておくなら `docker compose cp postgres:/tmp/catalog_column_desc_backup.csv .` で取り出します。
+そのうえで、設定の「設定」（Management）を開き、「セマンティックレイヤーをリセット」の「リセット」を押します。リセットすると、人が編集・認定した用語、SQL 属性、カスタム分析も消えます（第 5 章）。控えの CSV はコンテナの中にできるので、残しておくなら `docker compose cp postgres:/tmp/desc.csv .` で取り出します。
 
 > **注意　人が書いた説明と認定した説明は消さない**
 >
