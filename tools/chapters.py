@@ -62,7 +62,7 @@ def ch02(s):
         {"loc": email, "n": 1, "label": "AUTO_ONTOLOGY_ADMIN_EMAIL", "side": "right"},
         {"loc": q.locator("input[type=password]").first, "n": 2, "label": "AUTO_ONTOLOGY_ADMIN_PASSWORD", "side": "right"},
         {"loc": submit, "n": 3, "label": "サインイン", "side": "right"},
-    ], crop=t.around(q.get_by_text("Auto Ontology", exact=True).first, submit, pad=60, minw=760))
+    ], crop=[330, 225, 760, 350])  # 右のラベルが切れない幅
     ctx.close()
     s.go("/chat", wait="質問する", settle=1500)
     s.shot("02_first_screen", [
@@ -108,25 +108,25 @@ def ch04(s):
     sec = p.locator("main section").first
     s.shot("01_connections", [
         {"loc": s.t("oracle://hr:***"), "n": 1, "label": "パスワードは伏せて表示", "side": "bottom"},
-    ], crop=settings_crop(s, p.locator("h1").first, sec, pad=20))
+    ], crop=settings_crop(s, p.locator("h1").first, sec, pad=46))
     s.go("/data", wait="freepdb1", settle=1500)
     s.t("freepdb1").click()
     p.wait_for_timeout(2500)
     s.shot("02_schema", [
-        {"loc": s.t("freepdb1"), "n": 1, "label": "データベース", "side": "right"},
+        {"loc": [124, 136, 103, 31], "n": 1, "label": "データベース", "side": "right"},  # ツリーの項目（パンくずではない）
         {"loc": s.t("テーブル"), "n": 2, "label": "HR スキーマのテーブル数", "side": "bottom", "up": 1},
     ], crop=[50, 40, 900, 300])
     s.t("HR").click()
     p.wait_for_timeout(2500)
     s.shot("03_tables", [
-        {"loc": s.t("HR"), "n": 1, "label": "スキーマ", "side": "right"},
+        {"loc": [139, 172, 61, 31], "n": 1, "label": "スキーマ", "side": "right"},  # ツリーの項目
         {"loc": s.t("カラム"), "n": 2, "label": "カラム数", "side": "bottom", "up": 1},
         {"loc": s.t("用語"), "n": 3, "label": "結び付いた用語の数", "side": "bottom", "up": 1},
     ], crop=[50, 40, 1230, 520])
     s.t("EMPLOYEES").click()
     p.wait_for_timeout(3000)
     s.shot("04_table", [
-        {"loc": s.t("説明"), "n": 1, "label": "LLM が書いた説明", "side": "bottom", "up": 1},
+        {"loc": [350, 150, 588, 73], "n": 1, "label": "LLM が書いた説明", "side": "bottom"},
         {"loc": s.t("カラム (11)", exact=False), "n": 2, "label": "カラム一覧", "side": "right"},
     ], crop=[50, 40, 1000, 760])
     s.t("SALARY").click()
@@ -407,7 +407,7 @@ def ch15(s):
     s.shot("04_analytics", [
         {"loc": s.t("質問"), "n": 1, "side": "bottom"},
         {"loc": s.t("SQL"), "n": 2, "side": "bottom"},
-    ], crop=[50, 40, 1230, 420])
+    ], crop=[50, 40, 1230, 318])
 
 
 def ch16(s):

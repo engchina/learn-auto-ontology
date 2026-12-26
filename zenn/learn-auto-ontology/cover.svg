@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="500" height="700" font-family="'Noto Sans CJK JP','Noto Sans JP','Yu Gothic',sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#2b3a78"/><stop offset="1" stop-color="#141a3c"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#8fb4ff" stop-opacity=".28"/><stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/></radialGradient><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c9d6ff"/></marker><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ffb347"/></marker></defs>
+<rect width="500" height="700" fill="url(#bg)"/>
+<circle cx="455" cy="20" r="210" fill="url(#sun)"/>
+<circle cx="250" cy="440" r="220" fill="url(#sun)"/>
+<circle cx="60" cy="640" r="150" fill="url(#sun)"/>
+<line x1="300.9" y1="410.9" x2="360.7" y2="399.2" stroke="#ffb347" stroke-width="5" marker-end="url(#h)"/>
+<line x1="196.6" y1="423.9" x2="133.5" y2="414.3" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<path d="M230,383 C204,342 296,342 270,381" fill="none" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="366.8" y1="420.4" x2="307.1" y2="432.1" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="402.4" y1="442.0" x2="399.6" y2="512.0" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="363.7" y1="568.3" x2="308.5" y2="594.5" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="244.6" y1="623.1" x2="209.5" y2="637.7" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="147.2" y1="528.6" x2="209.2" y2="470.3" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<line x1="111.1" y1="516.6" x2="99.3" y2="449.4" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<path d="M156,561 Q300,560 374,427" fill="none" stroke="#c9d6ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="250" cy="432" r="52" fill="#fffdf5" stroke="#ffb347" stroke-width="5"/>
+<text x="250" y="436.3" text-anchor="middle" font-size="24" font-weight="700" fill="#1a2250">従業員</text>
+<text x="250" y="449.3" text-anchor="middle" font-size="9" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">EMPLOYEES</text>
+<circle cx="404" cy="402" r="38" fill="#fffdf5" stroke="#ffb347" stroke-width="5"/>
+<text x="404" y="405.8" text-anchor="middle" font-size="21" font-weight="700" fill="#1a2250">部門</text>
+<text x="404" y="418.8" text-anchor="middle" font-size="7.5" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">DEPARTMENTS</text>
+<circle cx="92" cy="408" r="38" fill="#fffdf5" stroke="#8fa8f0" stroke-width="3"/>
+<text x="92" y="411.8" text-anchor="middle" font-size="21" font-weight="700" fill="#1a2250">職種</text>
+<text x="92" y="424.8" text-anchor="middle" font-size="7.5" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">JOBS</text>
+<circle cx="118" cy="556" r="38" fill="#fffdf5" stroke="#8fa8f0" stroke-width="3"/>
+<text x="118" y="558.9" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2250">職務履歴</text>
+<text x="118" y="571.9" text-anchor="middle" font-size="7.5" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">JOB_HISTORY</text>
+<circle cx="398" cy="552" r="36" fill="#fffdf5" stroke="#8fa8f0" stroke-width="3"/>
+<text x="398" y="555.8" text-anchor="middle" font-size="21" font-weight="700" fill="#1a2250">拠点</text>
+<text x="398" y="568.8" text-anchor="middle" font-size="7.5" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">LOCATIONS</text>
+<circle cx="276" cy="610" r="32" fill="#fffdf5" stroke="#8fa8f0" stroke-width="3"/>
+<text x="276" y="613.8" text-anchor="middle" font-size="21" font-weight="700" fill="#1a2250">国</text>
+<text x="276" y="626.8" text-anchor="middle" font-size="7.5" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">COUNTRIES</text>
+<circle cx="180" cy="650" r="28" fill="#fffdf5" stroke="#8fa8f0" stroke-width="3"/>
+<text x="180" y="653.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2250">地域</text>
+<text x="180" y="666.1" text-anchor="middle" font-size="7" font-family="Consolas,'Noto Sans Mono',monospace" fill="#5a669c">REGIONS</text>
+<path d="M60,268 h380 a16,16 0 0 1 16,16 v24 a16,16 0 0 1 -16,16 h-50 l-14,16 l-6,-16 h-310 a16,16 0 0 1 -16,-16 v-24 a16,16 0 0 1 16,-16z" fill="#ffb347"/>
+<text x="250" y="303" text-anchor="middle" font-size="19" font-weight="700" fill="#1a2250">「部門ごとの平均給与を教えてください」</text>
+<text x="36" y="72" font-size="30" font-weight="700" fill="#fffdf5">人事データで学ぶ</text>
+<text x="36" y="112" font-size="27" font-weight="700" fill="#c9d6ff">NVIDIA</text>
+<text x="33" y="176" font-size="62" font-weight="900" fill="#fffdf5" textLength="434" lengthAdjust="spacingAndGlyphs">Auto Ontology</text>
+<rect x="36" y="196" width="56" height="5" fill="#ffb347"/>
+<text x="36" y="236" font-size="19" font-weight="500" fill="#dfe7ff">オントロジーを作り、答え、育てる</text>
+</svg>

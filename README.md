@@ -10,6 +10,10 @@
 
 人事部には、部門ごとの人件費や、ある従業員の前の職種といった数字の問い合わせが毎日のように届きます。データ活用の担当者は、そのたびに SQL を書いて答えてきましたが、それでは追いつきません。人事企画課の森課長から、人事の言葉で聞けば正しい SQL で答えてくれる仕組みを作れないかと頼まれ、担当者は Auto Ontology を手元の Oracle HR スキーマで試すことにしました。本書の各章は、この試みを順にたどります。
 
+本書を書いたきっかけは、著者自身が Auto Ontology を学ぼうとしたことです。公式の README とドキュメントは英語で、画面も英語です。そこで本書は、環境の用意から、オントロジーの生成、質問、人による手直し、外部との接続までを順に並べ、実際の画面を見ながら全体を学べる構成にしました。手を動かして一つずつ確かめながら、読者の皆さんがより効率よく学べることを目指しています。
+
+本書の手順は、著者の設計と指示のもとで生成 AI が Auto Ontology の実機を操作し、画面を撮影しながら作成しました。画面と結果は実機で確かめたものを載せ、試していない手順にはその旨を書いています。内容は著者が確認しています。
+
 ## 本書の使い方
 
 本書は 4 部に分かれています。第 1 部で環境を起動し、画面の歩き方とデータの取り込みを押さえます。第 2 部でオントロジー（セマンティックレイヤー）を自動生成し、その中身を画面とコードの両方から読みます。第 3 部ではチャットに質問し、答えが作られる仕組み（ReAct エージェントとプロンプト）を読みます。第 4 部では、人が確認して育て（編集・認定・タグ）、外のツールとつなぎます（API・MCP）。
@@ -20,9 +24,9 @@
 
 ## 本書の環境を作る
 
-本書で動かす Auto Ontology は、上流の [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) そのものではなく、このリポジトリの [`auto-ontology/`](auto-ontology/) に同梱した改変版です。上流のコミット `7070611` を元に、画面の日本語化、生成する文章の言語設定、用語の表示名の修正、本書の環境向けのポート番号と埋め込みの次元を加えています。変更したファイルの一覧は [`auto-ontology/LOCAL_CHANGES.md`](auto-ontology/LOCAL_CHANGES.md) に、理由は[付録 A](course/appendix/a-environment.md) にあります。上流をそのまま使うと、画面も生成される文章も英語になり、本書の図と食い違います。
+本書で動かす Auto Ontology は、上流の [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) そのものではなく、GitHub で公開している本書のリポジトリ [engchina/learn-auto-ontology](https://github.com/engchina/learn-auto-ontology) の [`auto-ontology/`](auto-ontology/) に同梱した改変版です。上流のコミット `7070611` を元に、画面の日本語化、生成する文章の言語設定、用語の表示名の修正、本書の環境向けのポート番号と埋め込みの次元を加えています。変更したファイルの一覧は [`auto-ontology/LOCAL_CHANGES.md`](auto-ontology/LOCAL_CHANGES.md) に、理由は[付録 A](course/appendix/a-environment.md) にあります。上流をそのまま使うと、画面も生成される文章も英語になり、本書の図と食い違います。
 
-構築の手順は次のとおりです。`.env` に書く値（モデルのエンドポイントと API キー、接続先の DB、管理者のアカウント）は[第 2 章](course/01-basics/ch02.md)で説明します。
+用意するものは、Docker（Compose v2）と git が動くマシン、接続先の Oracle Database、モデルの API キーです。接続先の用意（Oracle Database Free と HR サンプルスキーマ）と、`.env` に書く値（モデルのエンドポイントと API キー、接続先の DB、管理者のアカウント）は、[第 2 章](course/01-basics/ch02.md)で説明します。Auto Ontology の取得と起動は、次のコマンドで行います。
 
 ```bash
 git clone https://github.com/engchina/learn-auto-ontology.git
@@ -40,7 +44,7 @@ docker compose up -d --build
 | 章 | タイトル | 主な内容 |
 |---|---|---|
 | 01 | [Auto Ontology は何を解決するのか](course/01-basics/ch01.md) | オントロジーが答える問い、全体の構成、作る流れと答える流れ |
-| 02 | [起動してサインインする](course/01-basics/ch02.md) | Docker Compose、`.env`、サービスとポート、サインイン |
+| 02 | [起動してサインインする](course/01-basics/ch02.md) | Oracle Database Free と HR スキーマ、Docker Compose、`.env`、サービスとポート、サインイン |
 | 03 | [画面をひと回りする](course/01-basics/ch03.md) | 8 つのナビゲーション、全体検索、設定メニュー、言語 |
 | 04 | [データベースをつなぎ、カタログを読む](course/01-basics/ch04.md) | 接続文字列、カタログ取り込み、データ画面、カラムの詳細 |
 
@@ -85,6 +89,7 @@ docker compose up -d --build
 | `tools/annotate.py` | スクリーンショットに赤枠・番号・吹き出しを描くツール |
 | `tools/publish.py` | 本文と図版から B5 判の PDF を作るツール |
 | `book/` | 書籍版 PDF |
+| `zenn/` | Zenn 版のカバー画像と、それを作るスクリプト |
 | `auto-ontology/` | 本書で動かす Auto Ontology（上流のコミット `7070611` の改変版。変更点は `LOCAL_CHANGES.md`） |
 
 ## ライセンス

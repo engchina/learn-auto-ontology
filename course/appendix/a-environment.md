@@ -10,7 +10,7 @@
 |---|---|
 | Auto Ontology | [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) のコミット [`7070611`](https://github.com/NVIDIA/auto-ontology/commit/70706112b7b5fee7df449798a913c152c63307eb)（Add an Oracle Database connector）＋ A.3 の変更 |
 | 実行環境 | Windows + WSL2（Ubuntu）、Docker Compose |
-| データソース | Oracle Database 26ai Free（コンテナ）、プラガブル DB `freepdb1` の HR サンプルスキーマ（7 テーブル＋ビュー `EMP_DETAILS_VIEW`） |
+| データソース | Oracle Database 26ai Free（コンテナ）、プラガブル DB `freepdb1` の HR サンプルスキーマ（7 テーブル＋ビュー `EMP_DETAILS_VIEW`）。用意のしかたは第 2 章 |
 | 推論モデル | OpenAI 互換のエンドポイント経由の推論モデル（`REASONING` / `NON_REASONING`） |
 | 埋め込み | `bge-m3`（1024 次元） |
 | リランク | `bge-reranker-v2-m3` |
@@ -26,11 +26,11 @@ Oracle はホスト側（別のコンテナ）で動いているので、`docker
 
 ### 埋め込みの次元
 
-上流のベクトル DB の既定の次元は 2048（NVIDIA の埋め込みモデル向け）です。`bge-m3` は 1024 次元なので、`auto_ontology/vdb/postgres.py` で既定を環境変数 `EMBED_VECTOR_SIZE`（既定 1024）から読むように変えています。埋め込みモデルを変えるときは、次元も合わせる必要があります。
+上流のベクトル DB の既定の次元は 2048（NVIDIA の埋め込みモデル向け）です。`bge-m3` は 1024 次元なので、`auto_ontology/vdb/postgres.py` で既定を環境変数 `EMBED_VECTOR_SIZE`（既定 1024）から読むように変えています。埋め込みモデルを変えるときは、次元も合わせる必要があります（NVIDIA の `nemotron-3.5-embed-1b` なら `EMBED_VECTOR_SIZE=2048`）。
 
 ## A.2　スクリーンショットの撮り方
 
-画像は `tools/` のスクリプトで撮影しました。B5 判の本に載せることを前提にしています。
+本書を読み進めるのに、この節の手順は要りません。画面がどう撮られたかを記録しておくものです。画像は、本書のリポジトリの `tools/` にあるスクリプトで撮影しました。B5 判の本に載せることを前提にしています。
 
 | 項目 | 値 |
 |---|---|
@@ -50,7 +50,7 @@ AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools
 
 ## A.3　上流に加えた変更
 
-上流の Auto Ontology の画面は英語で、LLM が書く用語名・説明・回答も、データに合わせて英語になります。本書では、日本語で学べるように次の変更を加えています。これらは上流にはありません（2026 年 12 月時点）。
+表のパスは、本書のリポジトリの `auto-ontology/` からの相対です。変更したファイルの全体は `auto-ontology/LOCAL_CHANGES.md` にあります。上流の Auto Ontology の画面は英語で、LLM が書く用語名・説明・回答も、データに合わせて英語になります。本書では、日本語で学べるように次の変更を加えています。これらは上流にはありません（2026 年 12 月時点）。
 
 ### 画面の多言語化（フロントエンド）
 
@@ -59,7 +59,7 @@ AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools
 | `frontend/common/i18n/` | 翻訳の辞書（日本語・中国語・英語）と、`<Tx>` コンポーネント、ロケールの保存 |
 | 各画面 | 表示文字列を `<Tx>` や翻訳関数に置き換え（約 100 ファイル） |
 | 設定 → 言語 | 画面の言語を選ぶページ。選んだ言語は、生成の言語（`semantic_language`）としてバックエンドにも保存 |
-| `common/date.ts` | 日本語では日付を `YYYY/MM/DD` で表示 |
+| `frontend/common/date.ts` | 日本語では日付を `YYYY/MM/DD` で表示 |
 | 件数の表示 | 「1-1 out of 1」を 1 つの文として訳せるように修正（「1 件中 1〜1 件」） |
 
 ### 生成の言語（バックエンド）
@@ -74,7 +74,7 @@ AO_EMAIL=... AO_PASSWORD=... uv run --with playwright --with pillow python tools
 
 | 変更 | 理由 |
 |---|---|
-| `term_extractor._SYSTEM` にルール 6「すべての用語に説明を付ける」を追加。`models.py` の説明フィールドの記述も合わせて修正 | 説明が空の用語ができることがあった |
+| `term_extractor._SYSTEM` にルール 6「すべての用語に説明を付ける」を追加。`auto_ontology/semantic/models.py` の説明フィールドの記述も合わせて修正 | 説明が空の用語ができることがあった |
 | `term_extractor._normalize_label`：記号で区切った表示名（「州・県」「都道府県/州」）は、記号を空白にして言葉を残す | 上流では形の検査に落ち、物理名から作った `stateProvince` に戻っていた（第 8 章） |
 
 ### 状態の表示
